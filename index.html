@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study GPS - Academic Navigation System</title>
+    <meta name="description" content="Navigate your academic journey with Study GPS. Plan, track, and succeed.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-compass logo-icon"></i>
+                <h1 class="logo-text">Study GPS</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-target="roadmap">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <span>Roadmap</span>
+                </button>
+                <button class="nav-item" data-target="planner">
+                    <i class="fa-regular fa-calendar-check"></i>
+                    <span>Planner</span>
+                </button>
+                <button class="nav-item" data-target="profile">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Profile</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-mini-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="user-info">
+                        <span id="nav-student-name">Student</span>
+                        <small id="nav-course-name">Course</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-welcome">
+                    <h2 id="page-title">Dashboard</h2>
+                    <p id="current-date">October 24, 2023</p>
+                </div>
+                <!-- Plan/Status Quick View or Notifications could go here -->
+            </header>
+
+            <!-- Views Container -->
+            <div class="content-body">
+                
+                <!-- Dashboard / Progress Section -->
+                <section id="dashboard" class="view-section active">
+                    <div class="dashboard-grid">
+                        <!-- Stats Cards -->
+                        <div class="stat-card">
+                            <div class="icon-box blue"><i class="fa-solid fa-book-open"></i></div>
+                            <div class="stat-info">
+                                <h3>Total Topics</h3>
+                                <p id="stat-total-topics">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon-box green"><i class="fa-solid fa-check"></i></div>
+                            <div class="stat-info">
+                                <h3>Completed</h3>
+                                <p id="stat-completed">0%</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="icon-box orange"><i class="fa-solid fa-fire"></i></div>
+                            <div class="stat-info">
+                                <h3>Streak</h3>
+                                <p>3 Days</p>
+                            </div>
+                        </div>
+
+                        <!-- Progress Overview -->
+                        <div class="card progress-overview">
+                            <div class="card-header">
+                                <h3>Overall Progress</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="progress-container-large">
+                                    <div class="circular-progress" id="overall-progress-circle">
+                                        <span class="progress-value" id="overall-progress-text">0%</span>
+                                    </div>
+                                    <div class="progress-details">
+                                        <p>You have completed <span id="completed-count">0</span> out of <span id="total-count">0</span> high priority topics.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Up Next / Today's Plan -->
+                        <div class="card upcoming-tasks">
+                            <div class="card-header">
+                                <h3>Up Next</h3>
+                            </div>
+                            <div class="card-body" id="dashboard-upcoming-list">
+                                <!-- Tasks injected nicely here -->
+                                <div class="empty-state">
+                                    <p>No tasks scheduled for today.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Roadmap Section -->
+                <section id="roadmap" class="view-section">
+                    <div class="section-controls">
+                        <select id="roadmap-subject-filter" class="custom-select">
+                            <!-- Options filled by JS -->
+                            <option value="all">All Subjects</option>
+                        </select>
+                    </div>
+                    <div class="roadmap-container" id="roadmap-list">
+                        <!-- Topics injected here -->
+                    </div>
+                </section>
+
+                <!-- Planner Section -->
+                <section id="planner" class="view-section">
+                    <div class="planner-layout">
+                        <div class="topics-bank card">
+                            <div class="card-header">
+                                <h3>Available Topics</h3>
+                                <small>Drag or Click to Add</small>
+                            </div>
+                            <div class="topics-list-scroll" id="planner-topics-source">
+                                <!-- Source topics -->
+                            </div>
+                        </div>
+                        <div class="calendar-view card">
+                            <div class="card-header">
+                                <h3>Study Schedule</h3>
+                                <div class="week-selector">
+                                    <button class="btn-text">This Week</button>
+                                </div>
+                            </div>
+                            <div class="week-grid" id="planner-week-grid">
+                                <!-- Days injected here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile" class="view-section">
+                    <div class="profile-card card">
+                        <div class="card-header">
+                            <h3>Student Profile</h3>
+                            <button id="edit-profile-btn" class="btn-icon"><i class="fa-solid fa-pen-to-square"></i></button>
+                        </div>
+                        <div class="card-body profile-details">
+                            <div class="detail-group">
+                                <label>Name</label>
+                                <p id="profile-display-name">--</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Course / Exam</label>
+                                <p id="profile-display-course">--</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Year / Semester</label>
+                                <p id="profile-display-year">--</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Target Goal</label>
+                                <p id="profile-display-goal">--</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Subjects</label>
+                                <div class="tags-container" id="profile-display-subjects">
+                                    <!-- tags -->
+                                </div>
+                            </div>
+                            <button class="btn-danger" id="clear-data-btn">Reset All Data</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Onboarding Modal -->
+    <div id="onboarding-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Welcome to Study GPS 🚀</h2>
+                <p>Let's set up your navigation system.</p>
+            </div>
+            <form id="setup-form">
+                <div class="form-group">
+                    <label for="setup-name">Full Name</label>
+                    <input type="text" id="setup-name" required placeholder="e.g. Divyansh">
+                </div>
+                <div class="form-group">
+                    <label for="setup-course">Course / Exam Target</label>
+                    <input type="text" id="setup-course" required placeholder="e.g. B.Tech CS, JEE, NEET">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="setup-year">Year / Semester</label>
+                        <select id="setup-year" required>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                            <option value="exam">Exam Prep</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="setup-goal">Goal</label>
+                        <select id="setup-goal" required>
+                            <option value="topper">Semester Topper</option>
+                            <option value="pass">Just Pass</option>
+                            <option value="skill">Skill Mastery</option>
+                            <option value="placement">Placement Prep</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Select Subjects (Select at least 1)</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-btn">
+                            <input type="checkbox" name="subjects" value="Data Structures">
+                            <span>Data Structures</span>
+                        </label>
+                        <label class="checkbox-btn">
+                            <input type="checkbox" name="subjects" value="Algorithms">
+                            <span>Algorithms</span>
+                        </label>
+                        <label class="checkbox-btn">
+                            <input type="checkbox" name="subjects" value="Web Dev">
+                            <span>Web Dev</span>
+                        </label>
+                        <label class="checkbox-btn">
+                            <input type="checkbox" name="subjects" value="Database">
+                            <span>Database</span>
+                        </label>
+                        <label class="checkbox-btn">
+                            <input type="checkbox" name="subjects" value="OS">
+                            <span>OS</span>
+                        </label>
+                        <label class="checkbox-btn">
+                            <input type="checkbox" name="subjects" value="Networks">
+                            <span>Networks</span>
+                        </label>
+                         <label class="checkbox-btn">
+                            <input type="checkbox" name="subjects" value="Mathematics">
+                            <span>Mathematics</span>
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary w-100">Start Navigation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications / Toasts -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
